@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Match</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Edit Soccer Match</h1>
+
+    <form method="POST">
+
+        <label>Home Team:</label>
+        <select name="home_team" required>
+            {% for team in teams %}
+            <option value="{{ team.team_id }}"
+                {% if team.team_id == match.home_team_id %}selected{% endif %}>
+                {{ team.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Away Team:</label>
+        <select name="away_team" required>
+            {% for team in teams %}
+            <option value="{{ team.team_id }}"
+                {% if team.team_id == match.away_team_id %}selected{% endif %}>
+                {{ team.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Competition:</label>
+        <select name="competition" required>
+            {% for competition in competitions %}
+            <option value="{{ competition.competition_id }}"
+                {% if competition.competition_id == match.competition_id %}selected{% endif %}>
+                {{ competition.name }} ({{ competition.season }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Stadium:</label>
+        <select name="stadium" required>
+            {% for stadium in stadiums %}
+            <option value="{{ stadium.stadium_id }}"
+                {% if stadium.stadium_id == match.stadium_id %}selected{% endif %}>
+                {{ stadium.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Match Date:</label>
+        <input type="date" name="match_date"
+               value="{{ match.match_date.isoformat() }}" required>
+
+        <br><br>
+
+        <label>Attendance:</label>
+        <input type="number" name="attendance"
+               value="{{ match.attendance if match.attendance is not none else '' }}">
+
+        <h2>Final Score</h2>
+
+        <p>Leave both scores blank if the match has no recorded final result.</p>
+
+        <label>Home Score:</label>
+        <input type="number" name="home_score" min="0"
+               value="{{ match.result.home_score if match.result else '' }}">
+
+        <br><br>
+
+        <label>Away Score:</label>
+        <input type="number" name="away_score" min="0"
+               value="{{ match.result.away_score if match.result else '' }}">
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Matches</a>
+
+</body>
+</html>

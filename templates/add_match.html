@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Match</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Add Soccer Match</h1>
+
+    <form method="POST">
+
+        <label>Home Team:</label>
+        <select name="home_team" required>
+            {% for team in teams %}
+                <option value="{{ team.team_id }}">
+                    {{ team.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Away Team:</label>
+        <select name="away_team" required>
+            {% for team in teams %}
+                <option value="{{ team.team_id }}">
+                    {{ team.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Competition:</label>
+        <select name="competition" required>
+            {% for competition in competitions %}
+                <option value="{{ competition.competition_id }}">
+                    {{ competition.name }} ({{ competition.season }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Stadium:</label>
+        <select name="stadium" required>
+            {% for stadium in stadiums %}
+                <option value="{{ stadium.stadium_id }}">
+                    {{ stadium.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Match Date:</label>
+        <input type="date" name="match_date" required>
+
+        <br><br>
+
+        <label>Attendance:</label>
+        <input type="number" name="attendance" min="0" placeholder="Optional">
+
+        <br><br>
+
+        <h2>Final Score (Optional)</h2>
+        <p>Leave both fields blank if the match has not been played.</p>
+
+        <label>Home Score:</label>
+        <input type="number" name="home_score" min="0"
+            placeholder="Optional">
+
+        <br><br>
+
+        <label>Away Score:</label>
+        <input type="number" name="away_score" min="0"
+            placeholder="Optional">
+
+        <button type="submit">Add Match</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Matches</a>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Match Reports</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Soccer Match Reports</h1>
+
+    <a href="/">Back to Matches</a>
+
+    <h2>Filter Matches</h2>
+
+    <form method="GET" action="{{ url_for('reports') }}">
+
+        <label>Team:</label>
+        <select name="team">
+            <option value="">All Teams</option>
+            {% for team in teams %}
+            <option value="{{ team.team_id }}"
+                {% if selected_team == team.team_id %}selected{% endif %}>
+                {{ team.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Competition:</label>
+        <select name="competition">
+            <option value="">All Competitions</option>
+            {% for competition in competitions %}
+            <option value="{{ competition.competition_id }}"
+                {% if selected_competition == competition.competition_id %}selected{% endif %}>
+                {{ competition.name }} ({{ competition.season }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Stadium:</label>
+        <select name="stadium">
+            <option value="">All Stadiums</option>
+            {% for stadium in stadiums %}
+            <option value="{{ stadium.stadium_id }}"
+                {% if selected_stadium == stadium.stadium_id %}selected{% endif %}>
+                {{ stadium.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date"
+               value="{{ start_date or '' }}">
+
+        <br><br>
+
+        <label>End Date:</label>
+        <input type="date" name="end_date"
+               value="{{ end_date or '' }}">
+
+        <br><br>
+
+        <button type="submit">Generate Report</button>
+        <a href="{{ url_for('reports') }}">Clear Filters</a>
+
+    </form>
+
+    <hr>
+
+    <h2>Report Statistics</h2>
+
+    <p><strong>Total Matches:</strong> {{ total_matches }}</p>
+
+    <p>
+        <strong>Average Attendance:</strong>
+        {% if average_attendance is not none %}
+            {{ "%.0f"|format(average_attendance) }}
+        {% else %}
+            N/A
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Average Goals Per Completed Match:</strong>
+        {{ "%.2f"|format(average_goals) }}
+    </p>
+
+    <h2>Matching Matches</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Date</th>
+            <th>Home Team</th>
+            <th>Away Team</th>
+            <th>Competition</th>
+            <th>Stadium</th>
+            <th>Score</th>
+            <th>Attendance</th>
+        </tr>
+
+        {% for match in matches %}
+        <tr>
+            <td>{{ match.match_date }}</td>
+            <td>{{ match.home_team.name }}</td>
+            <td>{{ match.away_team.name }}</td>
+            <td>{{ match.competition.name }}</td>
+            <td>{{ match.stadium.name }}</td>
+
+            <td>
+                {% if match.result %}
+                    {{ match.result.home_score }} -
+                    {{ match.result.away_score }}
+                {% else %}
+                    Not played
+                {% endif %}
+            </td>
+
+            <td>{{ match.attendance if match.attendence is not none else "N/A" }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not matches %}
+        <p>No matches found for the selected filters.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+
+/* =========================================
+   SOCCER MATCH TRACKER - STYLESHEET
+   Dark Green + Navy Blue Theme
+   ========================================= */
+
+/* General Page Styling */
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f1f5f9;
+    background-color: #123d2b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Headings and Text */
+
+h1 {
+    color: #93c5fd;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #bfdbfe;
+}
+
+p {
+    color: #d1e7da;
+}
+
+a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #bfdbfe;
+    text-decoration: underline;
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #18543b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #2d6a4f;
+}
+
+th {
+    background-color: #102b46;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+td {
+    color: #f1f5f9;
+}
+
+tr:hover td {
+    background-color: #206447;
+}
+
+/* Forms */
+
+form {
+    background-color: #18543b;
+    padding: 24px;
+    border-radius: 10px;
+    max-width: 650px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+form label {
+    display: inline-block;
+    min-width: 130px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #f1f5f9;
+}
+
+input,
+select,
+textarea {
+    background-color: #102b46;
+    color: #ffffff;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    padding: 10px;
+    min-width: 200px;
+    max-width: 100%;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #93c5fd;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Buttons */
+
+button,
+.btn {
+    display: inline-block;
+    background-color: #17365d;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #28558a;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+button:active,
+.btn:active {
+    background-color: #102b46;
+}
+
+/* Delete Buttons */
+
+button.delete-btn,
+.btn-danger {
+    background-color: #991b1b;
+    color: #ffffff;
+}
+
+button.delete-btn:hover,
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+/* Forms Inside Tables
+   Prevent Edit/Delete forms from
+   appearing as large green cards */
+
+td form,
+td form[method="GET"],
+td form[method="POST"],
+form[style*="display:inline"],
+form[style*="display: inline"] {
+    display: inline-block;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    border-radius: 0;
+}
+
+td button {
+    padding: 7px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Navigation Links */
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+nav a {
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #17365d;
+    color: #ffffff;
+}
+
+nav a:hover {
+    background-color: #28558a;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Statistics and Reports */
+
+.stats,
+.statistics,
+.summary {
+    background-color: #18543b;
+    border: 1px solid #2d6a4f;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.stats h2,
+.statistics h2,
+.summary h2 {
+    margin-top: 0;
+    color: #bfdbfe;
+}
+
+.stats p,
+.statistics p,
+.summary p {
+    color: #f1f5f9;
+}
+
+/* Horizontal Rules */
+
+hr {
+    border: none;
+    border-top: 1px solid #2d6a4f;
+    margin: 30px 0;
+}
+
+/* Lists */
+
+ul,
+ol {
+    color: #f1f5f9;
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Small Text */
+
+small {
+    color: #cbd5e1;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    form {
+        padding: 16px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        min-width: 0;
+    }
+
+    button,
+    .btn {
+        margin-bottom: 5px;
+    }
+}
